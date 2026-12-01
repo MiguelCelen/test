@@ -19,7 +19,7 @@ let particles = [], mouse = { x: innerWidth / 2, y: innerHeight / 2 }, animation
 
 function generateParticles(ctx) {
   particles = []
-  const size = Math.min(innerWidth * 0.08, 100), y = innerHeight * 0.45, step = innerWidth < 700 ? 4 : 5
+  const size = Math.min(innerWidth * 0.08, 100), y = innerHeight * 0.30, step = innerWidth < 700 ? 4 : 5
   ctx.font = `800 ${size}px Bricolage Grotesque`
   ctx.fillStyle = 'white'
   ctx.textAlign = 'center'
