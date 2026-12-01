@@ -16,10 +16,11 @@ let particles = [], mouse = { x: innerWidth / 2, y: innerHeight / 2 }, animation
 
 function generateParticles(ctx) {
   particles = []
-  const size = Math.min(innerWidth * 0.15, 190), y = innerHeight / 2 - size * 0.1, step = innerWidth < 700 ? 4 : 5
+  const size = Math.min(innerWidth * 0.15, 190), y = innerHeight / 2, step = innerWidth < 700 ? 4 : 5
   ctx.font = `800 ${size}px Bricolage Grotesque`
   ctx.fillStyle = 'white'
   ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
   ctx.fillText('VOYAGER I', innerWidth / 2, y)
   const data = ctx.getImageData(0, 0, innerWidth, innerHeight).data
   for (let i = 0; i < data.length; i += step * 4) {
