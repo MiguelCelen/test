@@ -3,7 +3,10 @@
     <canvas ref="canvas"></canvas>
     <div v-if="showSubtitle" class="subtitle">
       <p>The farthest journey in human history</p>
-      <button @click="$emit('klaar')">→</button>
+      <div class="button-group">
+        <span>Druk op enter</span>
+        <button @click="$emit('klaar')">→</button>
+      </div>
     </div>
   </div>
 </template>
@@ -16,7 +19,7 @@ let particles = [], mouse = { x: innerWidth / 2, y: innerHeight / 2 }, animation
 
 function generateParticles(ctx) {
   particles = []
-  const size = Math.min(innerWidth * 0.15, 190), y = innerHeight * 0.42, step = innerWidth < 700 ? 4 : 5
+  const size = Math.min(innerWidth * 0.15, 190), y = innerHeight * 0.35, step = innerWidth < 700 ? 4 : 5
   ctx.font = `800 ${size}px Bricolage Grotesque`
   ctx.fillStyle = 'white'
   ctx.textAlign = 'center'
@@ -92,6 +95,8 @@ onMounted(async () => {
 canvas { display: block; background: radial-gradient(ellipse at 50% 55%, #111826, #04060c 70%); }
 .subtitle { position: fixed; bottom: 11vh; left: 50%; transform: translateX(-50%); text-align: center; animation: fadeIn 1.2s; }
 p { font-family: "Chakra Petch", ui-monospace; font-size: clamp(12px, 1.6vw, 18px); letter-spacing: .14em; text-transform: uppercase; color: #f2f2f2; margin: 0 0 18px; }
+.button-group { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.button-group span { font-family: "Chakra Petch", ui-monospace; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #f2f2f2; }
 button { width: 54px; height: 54px; border-radius: 50%; border: 1px solid #f5c542; background: 0; color: #f5c542; font-family: "Chakra Petch", ui-monospace; font-size: 13px; letter-spacing: .1em; cursor: pointer; box-shadow: 0 0 18px rgba(245,197,66,.35); animation: pulse 2.4s infinite; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
