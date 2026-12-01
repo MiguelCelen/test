@@ -17,7 +17,7 @@ const canvas = ref(null)
 const showSubtitle = ref(false)
 let particles = [], mouse = { x: innerWidth / 2, y: innerHeight / 2 }, animationId
 
-function generateParticles(ctx) {
+function generateParticles(ctx, dpr) {
   particles = []
   const size = Math.min(innerWidth * 0.08, 100), y = innerHeight * 0.30, step = innerWidth < 700 ? 4 : 5
   ctx.font = `800 ${size}px Bricolage Grotesque`
@@ -25,10 +25,10 @@ function generateParticles(ctx) {
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText('VOYAGER I', innerWidth / 2, y)
-  const data = ctx.getImageData(0, 0, innerWidth, innerHeight).data
+  const data = ctx.getImageData(0, 0, innerWidth * dpr, innerHeight * dpr).data
   for (let i = 0; i < data.length; i += step * 4) {
     if (data[i + 3] > 128) {
-      const idx = i / 4, px = idx % innerWidth, py = Math.floor(idx / innerWidth)
+      const idx = i / 4, px = (idx % (innerWidth * dpr)) / dpr, py = Math.floor(idx / (innerWidth * dpr)) / dpr
       const dist = Math.max(innerWidth, innerHeight) * (0.4 + Math.random() * 0.8)
       const angle = Math.random() * Math.PI * 2
       particles.push({
@@ -73,11 +73,11 @@ onMounted(async () => {
   c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'
   const ctx = c.getContext('2d'); ctx.scale(dpr, dpr)
   await new Promise(r => setTimeout(r, 100))
-  generateParticles(ctx)
+  generateParticles(ctx, dpr)
   animate(ctx, Date.now())
   const handleMouseMove = e => { mouse = { x: e.clientX, y: e.clientY } }
   const handleKeydown = e => { if (e.key === 'Enter') $emit('klaar') }
-  const handleResize = () => generateParticles(ctx)
+  const handleResize = () => generateParticles(ctx, dpr)
   addEventListener('mousemove', handleMouseMove)
   addEventListener('keydown', handleKeydown)
   addEventListener('resize', handleResize)
