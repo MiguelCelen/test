@@ -117,7 +117,7 @@ onMounted(async () => {
 <style>
 html, body {
   overflow: hidden;
-  height: 100%
+  height: 100%;
 }
 </style>
 
