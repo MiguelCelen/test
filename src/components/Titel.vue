@@ -71,12 +71,19 @@ onMounted(async () => {
   await new Promise(r => setTimeout(r, 100))
   generateParticles(ctx)
   animate(ctx, Date.now())
-  addEventListener('mousemove', e => { mouse = { x: e.clientX, y: e.clientY } })
-  addEventListener('keydown', e => { if (e.key === 'Enter') $emit('klaar') })
-  addEventListener('resize', () => generateParticles(ctx))
+  const handleMouseMove = e => { mouse = { x: e.clientX, y: e.clientY } }
+  const handleKeydown = e => { if (e.key === 'Enter') $emit('klaar') }
+  const handleResize = () => generateParticles(ctx)
+  addEventListener('mousemove', handleMouseMove)
+  addEventListener('keydown', handleKeydown)
+  addEventListener('resize', handleResize)
+  onUnmounted(() => {
+    cancelAnimationFrame(animationId)
+    removeEventListener('mousemove', handleMouseMove)
+    removeEventListener('keydown', handleKeydown)
+    removeEventListener('resize', handleResize)
+  })
 })
-
-onUnmounted(() => { cancelAnimationFrame(animationId) })
 </script>
 
 <style scoped>
