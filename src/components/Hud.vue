@@ -9,6 +9,7 @@
         <button v-for="item in hoofdstukken" :key="item.id" @click="$emit('ga', item.id); isOpen = false" :class="{ actief: huidig === item.id }">
           <span class="num">{{ item.num }}</span>{{ item.title }}
         </button>
+        <div class="label">test</div>
       </nav>
     </Transition>
   </div>
@@ -32,6 +33,7 @@ const isOpen = ref(false)
 @keyframes orbit { from { transform: rotate(0deg) translateX(25px); } to { transform: rotate(360deg) translateX(25px); } }
 .panel { position: fixed; inset: 0; z-index: 55; background: rgba(35, 41, 50, 0.96); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 90px max(24px, 14vw); overflow-y: auto; gap: 6px; }
 .panel button { background: none; border: none; color: #f2f2f2; font-family: "Chakra Petch", ui-monospace; font-weight: 400; font-size: clamp(16px, 2.6vw, 26px); letter-spacing: 0.1em; text-transform: uppercase; display: flex; align-items: center; gap: 18px; padding: 6px 12px; cursor: pointer; }
+.label { color: #f2f2f2; font-family: "Chakra Petch", ui-monospace; font-weight: 400; font-size: clamp(16px, 2.6vw, 26px); letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 12px; }
 .panel button:hover, .panel button.actief { color: #f5c542; }
 .num { color: #f5c542; font-size: 12px; min-width: 2.6em; }
 .menu-enter-active, .menu-leave-active { transition: opacity 0.35s; }
